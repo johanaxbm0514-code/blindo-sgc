@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
+<title>Blindo SGC — Manual y Documentación</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #0B1220;
+    color: #E2E8F0;
+    line-height: 1.5;
+    padding: 14px 14px 36px;
+    font-size: 13.5px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    background: #111B2E;
+    border: 1px solid #1E293B;
+    border-radius: 14px;
+    padding: 4px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: #0EA5E9;
+    color: #FFFFFF;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: #111B2E;
+    border: 1px solid #1E293B;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0F2537 0%, #111B2E 100%);
+    border: 1px solid #0EA5E955;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #0EA5E922;
+    color: #38BDF8;
+    border: 1px solid #0EA5E944;
+    margin-bottom: 8px;
+  }
+  h1 { font-size: 18px; color: #F8FAFC; margin-bottom: 4px; }
+  h2 {
+    font-size: 13.5px;
+    color: #38BDF8;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+  }
+  h3 { font-size: 13.5px; color: #F8FAFC; margin: 6px 0 4px; }
+  p { color: #CBD5E1; margin-bottom: 8px; }
+  ul { padding-left: 18px; margin-bottom: 6px; }
+  li { color: #CBD5E1; margin-bottom: 5px; }
+  strong { color: #F8FAFC; }
+  .step {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 9px 0;
+    border-bottom: 1px solid #1E293B;
+  }
+  .step:last-child { border-bottom: none; padding-bottom: 0; }
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: #0EA5E9;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .semaforo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sem-item {
+    border-radius: 10px;
+    padding: 9px 11px;
+    border: 1px solid;
+    font-size: 12.5px;
+  }
+  .sem-green { background: #10B98118; border-color: #10B98155; color: #A7F3D0; }
+  .sem-yellow { background: #F59E0B18; border-color: #F59E0B55; color: #FDE68A; }
+  .sem-red { background: #EF444418; border-color: #EF444455; color: #FECACA; }
+  .code {
+    font-family: Consolas, monospace;
+    background: #0B1220;
+    border: 1px solid #334155;
+    color: #38BDF8;
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-size: 11.5px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.8px;
+    margin-top: 6px;
+  }
+  th, td {
+    border: 1px solid #1E293B;
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #0B1220; color: #38BDF8; font-weight: 700; }
+  .arch-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .arch-layer {
+    background: #0B1220;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .arch-arrow {
+    text-align: center;
+    color: #38BDF8;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .meta-line {
+    font-size: 11.5px;
+    color: #94A3B8;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <button class="tab-btn active" id="btnManual" onclick="switchTab('manual')">Manual de Usuario</button>
+  <button class="tab-btn" id="btnTecnica" onclick="switchTab('tecnica')">Doc. Técnica</button>
+</div>
+
+<!-- PESTAÑA 1: MANUAL DE USUARIO -->
+<div id="panel-manual" class="panel active">
+  <div class="card hero">
+    <span class="badge">NOM-017-STPS · Permit-to-Work</span>
+    <h1>Manual de Usuario — Blindo SGC</h1>
+    <p>Guía rápida para supervisores de seguridad industrial para validar permisos de trabajo de riesgo, controlar vigencias de EPP y prevenir conflictos SIMOPS en planta.</p>
+  </div>
+
+  <div class="card">
+    <h2>Flujo de operación en 5 pasos</h2>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <h3>Acceso controlado</h3>
+        <p>Inicia sesión con tu <strong>No. de Empleado</strong> (ej. <span class="code">SUP-001</span>) y contraseña. Si es tu primer acceso, toca <em>«¿Sin cuenta? Crear acceso nuevo»</em> para registrarte como Supervisor o Administrador.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <h3>Personal y asignación de EPP</h3>
+        <p>En la pestaña <strong>Personal</strong> da de alta operadores. En <strong>EPP</strong> asigna equipo individual con vigencia sugerida por NOM-017-STPS (editable según fabricante).</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <h3>Validación de permiso en piso</h3>
+        <p>Desde <strong>Taller</strong> inicia una nueva validación: selecciona al operador, la zona y el tipo de trabajo de riesgo (Soldadura, Alturas, Esmerilado, Pintura/Solventes).</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div>
+        <h3>Semáforo y cruce SIMOPS</h3>
+        <p><strong>ValidadorBlindo</strong> evalúa en tiempo real el EPP vigente en MySQL y cruza las órdenes activas en la misma zona para detectar actividades incompatibles.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div>
+        <h3>Evidencia, firma y PDF oficial</h3>
+        <p>Captura fotografía en sitio, recaba la firma digital del supervisor y genera el <strong>Permiso de Trabajo Seguro en PDF</strong>. Todo queda trazable en la pestaña <strong>Bitácora</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Interpretación del Semáforo</h2>
+    <div class="semaforo">
+      <div class="sem-item sem-green">
+        <strong>VERDE · Autorizado:</strong> EPP completo y vigente, sin conflictos SIMOPS en la zona. Listo para emitir permiso PDF.
+      </div>
+      <div class="sem-item sem-yellow">
+        <strong>AMARILLO · Precaución / Condicionado:</strong> EPP próximo a vencer o alerta operativa que requiere verificación del supervisor.
+      </div>
+      <div class="sem-item sem-red">
+        <strong>ROJO · Bloqueado:</strong> EPP obligatorio faltante o vencido, o conflicto SIMOPS crítico activo (ej. soldadura + solventes inflamables).
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PESTAÑA 2: DOCUMENTACIÓN TÉCNICA -->
+<div id="panel-tecnica" class="panel">
+  <div class="card hero">
+    <span class="badge">Android Kotlin · Laravel 12 · MySQL</span>
+    <h1>Documentación Técnica — Blindo SGC</h1>
+    <p>Arquitectura cliente-servidor en tiempo real con autenticación Bearer Token mediante Laravel Sanctum y respaldo auditable en MySQL.</p>
+    <div class="meta-line">
+      <strong>Autor:</strong> Pablo Isaac Navarro Mendoza · <strong>Repo:</strong> github.com/Pablo21I/blindo-sgc
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. Arquitectura de Comunicación</h2>
+    <div class="arch-box">
+      <div class="arch-layer">
+        <strong>Cliente Android (Kotlin)</strong>
+        <p>Activities + ViewBinding + PDF Nativo (<span class="code">PdfDocument</span> / <span class="code">PdfRenderer</span> 3x) · <span class="code">ValidadorBlindo</span> · Coroutines (<span class="code">Dispatchers.IO</span>) · Retrofit 2 + <span class="code">AuthInterceptor</span> + <span class="code">SessionManager</span>.</p>
+      </div>
+      <div class="arch-arrow">↕ HTTP / JSON · Authorization: Bearer &lt;token&gt; (200 · 401 · 422)</div>
+      <div class="arch-layer">
+        <strong>API REST (Laravel 12 + Sanctum)</strong>
+        <p><span class="code">routes/api.php</span> protegido con <span class="code">auth:sanctum</span> · Controladores RESTful (Auth, Personal, EPP, Validaciones) · Eloquent ORM + Bcrypt.</p>
+      </div>
+      <div class="arch-arrow">↕ PDO / SQL</div>
+      <div class="arch-layer">
+        <strong>Base de Datos MySQL</strong>
+        <p>Tablas normalizadas con llaves foráneas e índices únicos: <span class="code">users</span>, <span class="code">personal_access_tokens</span>, <span class="code">personals</span>, <span class="code">asignacion_epps</span> y <span class="code">validaciones</span>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Endpoints RESTful Principales</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Entidad</th>
+          <th>Endpoints</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Auth (Sanctum)</strong></td>
+          <td><span class="code">POST /api/register</span><br><span class="code">POST /api/login</span><br><span class="code">POST /api/logout</span><br><span class="code">GET /api/me</span></td>
+        </tr>
+        <tr>
+          <td><strong>Personal</strong></td>
+          <td><span class="code">GET/POST/PUT/DELETE /api/personal</span></td>
+        </tr>
+        <tr>
+          <td><strong>EPP</strong></td>
+          <td><span class="code">GET/POST/PUT/DELETE /api/asignaciones-epp</span></td>
+        </tr>
+        <tr>
+          <td><strong>Validaciones</strong></td>
+          <td><span class="code">GET/POST/PUT/DELETE /api/validaciones</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>3. Seguridad y Manejo de Errores</h2>
+    <ul>
+      <li><strong>HTTP 401:</strong> Credenciales inválidas o token expirado → cierra sesión y redirige al Login sin crashear.</li>
+      <li><strong>HTTP 422:</strong> Lee <span class="code">errors</span> de Laravel y marca cada campo en el formulario.</li>
+      <li><strong>Sin red / timeout:</strong> <span class="code">safeApiCall</span> captura excepciones de socket (8–10 s) con avisos amigables.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4. Verificación y Pruebas</h2>
+    <p>Suite de integración <span class="code">BlindoApiTest.php</span> ejecutada contra MySQL con <strong>35 aserciones aprobadas</strong> (401 sin token, 422 en formularios, tokens Sanctum y CRUD completo), más pruebas en vivo en emulador Android y phpMyAdmin.</p>
+  </div>
+</div>
+
+<script>
+  function switchTab(tab) {
+    document.getElementById('panel-manual').classList.toggle('active', tab === 'manual');
+    document.getElementById('panel-tecnica').classList.toggle('active', tab === 'tecnica');
+    document.getElementById('btnManual').classList.toggle('active', tab === 'manual');
+    document.getElementById('btnTecnica').classList.toggle('active', tab === 'tecnica');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

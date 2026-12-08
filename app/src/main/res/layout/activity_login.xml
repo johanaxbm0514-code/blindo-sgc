@@ -199,6 +199,26 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnManualDocumentacion"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:text="Manual de Usuario y Documentación"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/industrial_text_primary"
+                app:icon="@drawable/ic_nav_bitacora"
+                app:iconGravity="textStart"
+                app:iconPadding="8dp"
+                app:iconTint="@color/industrial_accent_glow"
+                app:strokeColor="@color/industrial_border"
+                app:strokeWidth="1dp"
+                app:backgroundTint="@color/industrial_card"
+                app:cornerRadius="14dp" />
+
         </LinearLayout>
     </ScrollView>
 

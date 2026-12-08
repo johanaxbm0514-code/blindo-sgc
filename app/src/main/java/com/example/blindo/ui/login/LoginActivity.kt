@@ -1,8 +1,13 @@
 package com.example.blindo.ui.login
 
+import android.annotation.SuppressLint
+import android.app.Dialog
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
+import android.webkit.WebView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
@@ -61,6 +66,10 @@ class LoginActivity : AppCompatActivity() {
 
         binding.btnAbrirRegistroCuenta.setOnClickListener {
             mostrarDialogRegistroCuenta()
+        }
+
+        binding.btnManualDocumentacion.setOnClickListener {
+            mostrarDialogManualDocumentacion()
         }
     }
 
@@ -214,6 +223,40 @@ class LoginActivity : AppCompatActivity() {
         }
 
         dialog.showExpanded()
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun mostrarDialogManualDocumentacion() {
+        val dialog = Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        val view = layoutInflater.inflate(R.layout.dialog_manual_documentacion, null)
+        dialog.setContentView(view)
+        dialog.window?.setLayout(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT
+        )
+
+        val btnCerrar = view.findViewById<MaterialButton>(R.id.btnCerrarManual)
+        val webView = view.findViewById<WebView>(R.id.webViewManual)
+
+        webView.setBackgroundColor(Color.parseColor("#0B1220"))
+        webView.settings.apply {
+            javaScriptEnabled = true
+            builtInZoomControls = true
+            displayZoomControls = false
+            useWideViewPort = true
+            loadWithOverviewMode = true
+        }
+        webView.loadUrl("file:///android_asset/manual_blindo.html")
+
+        btnCerrar.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.setOnDismissListener {
+            webView.destroy()
+        }
+
+        dialog.show()
     }
 
     private fun irADashboard(bienvenidaTitulo: String? = null, bienvenidaSub: String? = null) {

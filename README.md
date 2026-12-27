@@ -2,7 +2,7 @@
 
 Aplicación móvil Android (**Kotlin + Retrofit 2 + OkHttp Interceptor + Room**) integrada con una API REST protegida en **Laravel 12 + MySQL + Laravel Sanctum** para el control de seguridad industrial (validación Poka-Yoke de EPP bajo NOM-017-STPS, matriz SIMOPS, órdenes activas, bitácora auditable con evidencia fotográfica y generación de Permisos de Trabajo en PDF).
 
----
+--- 
 
 ## Estructura del Repositorio
 
